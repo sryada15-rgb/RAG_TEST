@@ -61,7 +61,7 @@ def index_data(request: Request) -> dict:
 
 
 @app.post("/upload", response_model=UploadResponse)
-async def upload_file(file: UploadFile = File(...), request: Request = None) -> UploadResponse:
+async def upload_file(request: Request, file: UploadFile = File(...)) -> UploadResponse:
     verify_api_key(request)
     text = extract_text_from_upload(file)
     if not text.strip():

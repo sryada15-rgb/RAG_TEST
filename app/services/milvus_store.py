@@ -72,12 +72,25 @@ class MilvusRAGStore:
 
     def add_text(self, text: str, source: str = "upload") -> None:
         embedding = self.embedder.encode(text, convert_to_numpy=False)
-        self.indexed_docs.append({
+        embedding_vector = embedding.tolist() if hasattr(embedding, "tolist") else embedding
+        document = {
             "id": f"upload-{len(self.indexed_docs)}",
             "text": text,
             "metadata": {"source": source, "type": "upload"},
             "embedding": embedding,
-        })
+        }
+        if self._use_milvus and self.client:
+            self.client.insert(
+                collection_name=self.collection_name,
+                data=[{
+                    "id": document["id"],
+                    "text": text,
+                    "embeddings": embedding_vector,
+                    "metadata": document["metadata"],
+                }],
+            )
+            return
+        self.indexed_docs.append(document)
 
     def search(self, query: str, limit: int = 3) -> List[Dict[str, Any]]:
         if not self.indexed_docs:

@@ -1,10 +1,6 @@
 import os
-from typing import Optional
 
 from fastapi import HTTPException, Request
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-
-security = HTTPBearer(auto_error=False)
 
 
 def verify_api_key(request: Request) -> None:
@@ -17,5 +13,13 @@ def verify_api_key(request: Request) -> None:
         raise HTTPException(status_code=500, detail="API_KEY is not configured")
 
     auth_header = request.headers.get("Authorization", "")
-    if auth_header != f"Bearer {expected}":
+    api_key_header = request.headers.get("X-API-Key", "")
+    provided = ""
+
+    if auth_header.startswith("Bearer "):
+        provided = auth_header.split(" ", 1)[1]
+    elif api_key_header:
+        provided = api_key_header
+
+    if provided != expected:
         raise HTTPException(status_code=401, detail="Unauthorized")
