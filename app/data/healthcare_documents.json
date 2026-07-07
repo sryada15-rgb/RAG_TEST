@@ -1,0 +1,62 @@
+[
+  {
+    "id": "client_001",
+    "type": "client",
+    "name": "Asha Patel",
+    "age": 42,
+    "plan": "Premium Care",
+    "diagnosis": "Type 2 Diabetes",
+    "medications": ["Metformin", "Insulin"],
+    "allergies": ["Penicillin"],
+    "notes": "Patient prefers telehealth follow-ups and has an annual wellness visit scheduled."
+  },
+  {
+    "id": "client_002",
+    "type": "client",
+    "name": "Daniel Kim",
+    "age": 58,
+    "plan": "Senior Advantage",
+    "diagnosis": "Hypertension",
+    "medications": ["Lisinopril"],
+    "allergies": [],
+    "notes": "Patient needs regular blood pressure monitoring and has a home blood pressure cuff."
+  },
+  {
+    "id": "client_003",
+    "type": "client",
+    "name": "Maria Gomez",
+    "age": 35,
+    "plan": "Family Essentials",
+    "diagnosis": "Asthma",
+    "medications": ["Albuterol"],
+    "allergies": ["Shellfish"],
+    "notes": "Patient uses an inhaler and should avoid cold-weather flare-ups."
+  },
+  {
+    "id": "policy_001",
+    "type": "policy",
+    "name": "Premium Care",
+    "coverage": "Covers preventive care, diabetes management, specialist consultations, and telehealth visits.",
+    "exclusions": "Cosmetic procedures and experimental treatments are not covered.",
+    "copay": "$30 specialist visit",
+    "network": "National Preferred Provider Network"
+  },
+  {
+    "id": "policy_002",
+    "type": "policy",
+    "name": "Senior Advantage",
+    "coverage": "Covers annual wellness exams, hypertension medication refills, and home monitoring devices.",
+    "exclusions": "Non-formulary medications and elective procedures are excluded.",
+    "copay": "$20 primary care visit",
+    "network": "Senior Care Network"
+  },
+  {
+    "id": "policy_003",
+    "type": "policy",
+    "name": "Family Essentials",
+    "coverage": "Covers asthma treatment, urgent care, and pediatric specialist visits.",
+    "exclusions": "Dental and vision services are excluded under this basic plan.",
+    "copay": "$25 urgent care visit",
+    "network": "Regional Care Network"
+  }
+]
